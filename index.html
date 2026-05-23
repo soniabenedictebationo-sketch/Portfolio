@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Sonia Bationo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    background: rgba(0,0,0,0.3);
+}
+
+nav h2 {
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffd700;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header h1 {
+    font-size: 3em;
+}
+
+header p {
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+.profil img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-top: 20px;
+}
+
+/* SECTION */
+section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2em;
+}
+
+/* CARDS */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* TIMELINE */
+.timeline {
+    border-left: 3px solid white;
+    padding-left: 20px;
+}
+
+.timeline div {
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.7;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Sonia</h2>
+    <ul>
+        <li><a href="http://127.0.0.1:5500/index.html#about">À propos</a></li>
+        <li><a href="http://127.0.0.1:5500/index.html#skills">Compétences</a></li>
+        <li><a href="http://127.0.0.1:5500/index.html#experience">Expériences</a></li>
+        <li><a href="http://127.0.0.1:5500/index.html#education">Formations</a></li>
+        <li><a href="http://127.0.0.1:5500/index.html#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>BATIONO Sonia Bénédicte</h1>
+    <p>Conseillère Client | Future Développeuse Web</p>
+
+    <div class="profil">
+        <img src="./Portfolio - Sonia Bationo_files/PHOTO Gpj.jpeg" alt="Photo">
+    </div>
+</header>
+
+<section id="about">
+    <h2>À propos de moi</h2>
+    <div class="card">
+        <p>
+        Dynamique et à l’écoute, je souhaite mettre à profit mon expérience en relation client 
+        pour contribuer à la satisfaction et à la fidélisation des clients au sein d’une entreprise engagée. 
+        Mon objectif est d’évoluer vers des fonctions à responsabilité où je pourrai valoriser mes compétences 
+        en communication, en résolution de problèmes et en gestion des demandes clients.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Compétences</h2>
+    <div class="grid">
+        <div class="card">Bureautique : Word, Excel</div>
+        <div class="card">Gestion des appels &amp; CRM</div>
+        <div class="card">Sens de l’écoute &amp; communication</div>
+        <div class="card">Esprit d’équipe &amp; adaptabilité</div>
+        <div class="card">Dynamisme</div>
+    </div>
+</section>
+
+<section id="experience">
+    <h2>Expériences professionnelles</h2>
+    <div class="timeline">
+
+        <div class="card">
+            <h3>2025 : Conseillère client – APEX BÂTIMENT</h3>
+            <p>Accueil et orientation des clients</p>
+            <p>Traitement des appels entrants et sortants</p>
+            <p>Suivi et fidélisation des clients</p>
+        </div>
+
+        <div class="card">
+            <h3>2022-2023 : Gestion portefeuille – CRÉDIT ACCÈS</h3>
+            <p>Gestion des demandes clients</p>
+            <p>Suivi des dossiers de crédit</p>
+            <p>Reporting d’activités</p>
+        </div>
+
+        <div class="card">
+            <h3>2022 : Prospection – CTC</h3>
+            <p>Identification des prospects</p>
+            <p>Appels et suivi des leads</p>
+        </div>
+
+        <div class="card">
+            <h3>2021-2022 : Accueil – JIMAGINE</h3>
+            <p>Accueil physique et téléphonique</p>
+            <p>Orientation des visiteurs</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="education">
+    <h2>Formations</h2>
+    <div class="timeline">
+
+        <div class="card">
+            <h3>BTS Gestion Commerciale (2020-2021)</h3>
+            <p>Institut Sainte Marie (IFSM) Abobo</p>
+        </div>
+
+        <div class="card">
+            <h3>Baccalauréat A1 (2018-2019)</h3>
+            <p>Collège Iris 1 Abobo</p>
+        </div>
+
+        <div class="card">
+            <h3>BEPC (2015-2016)</h3>
+            <p>Collège Iris 1 Abobo</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+        <p>📞 +225 05-46-04-91-31</p>
+        <p>📧 soniabenedictebationo@gmail.com</p>
+        <p>🌍 Nationalité : Burkinabé</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 - Sonia Bationo | Portfolio professionnel</p>
+</footer>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
