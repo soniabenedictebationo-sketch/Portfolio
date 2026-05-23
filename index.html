@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<<<<<<< HEAD
 <!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
 <html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -285,3 +286,688 @@ footer {
 </script>
 
 </body></html>
+=======
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SafeAlert - Signalement d'incidents</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading screen -->
+        <div id="splash-screen">
+            <div class="splash-content">
+                <div class="splash-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>SafeAlert</h1>
+                <p>La sécurité avant tout</p>
+                <div class="splash-loader"></div>
+            </div>
+        </div>
+
+        <!-- Welcome screen / Login -->
+        <div id="screen-welcome" class="screen active">
+            <div class="welcome-header">
+                <div class="logo-container">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>SafeAlert</h1>
+                <p class="tagline">Votre sécurité, notre priorité</p>
+            </div>
+            <div class="welcome-features">
+                <div class="feature-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Signalement rapide</h3>
+                    <p>Signaler un danger en quelques secondes</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Géolocalisation</h3>
+                    <p>Localiser précisément l'incident</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bell"></i>
+                    <h3>Alertes intelligentes</h3>
+                    <p>Réduire les fausses alertes avec l'IA</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Réseau d'urgence</h3>
+                    <p>Alerter les personnes proches</p>
+                </div>
+            </div>
+            <div class="welcome-actions">
+                <button class="btn btn-primary btn-large" onclick="app.navigate('login')">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+                <button class="btn btn-secondary btn-large" onclick="app.navigate('register')">
+                    <i class="fas fa-user-plus"></i> Créer un compte
+                </button>
+            </div>
+        </div>
+
+        <!-- Login screen -->
+        <div id="screen-login" class="screen">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <button class="btn-back" onclick="app.navigate('welcome')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="logo-small"><i class="fas fa-shield-alt"></i></div>
+                    <h2>Connexion</h2>
+                    <p>Accédez à votre espace sécurité</p>
+                </div>
+                <form class="auth-form" onsubmit="return app.handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="login-email" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password"><i class="fas fa-lock"></i> Mot de passe</label>
+                        <input type="password" id="login-password" placeholder="Votre mot de passe" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-moi">Se souvenir de moi</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Se connecter</button>
+                    <p class="auth-link" onclick="app.navigate('forgot-password')">Mot de passe oublié ?</p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Registration screen -->
+        <div id="screen-register" class="screen">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <button class="btn-back" onclick="app.navigate('welcome')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="logo-small"><i class="fas fa-shield-alt"></i></div>
+                    <h2>Inscription</h2>
+                    <p>Rejoignez la communauté SafeAlert</p>
+                </div>
+                <form class="auth-form" onsubmit="return app.handleRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-firstname"><i class="fas fa-user"></i> Prénom</label>
+                            <input type="text" id="reg-firstname" placeholder="Prénom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-lastname"><i class="fas fa-user"></i> Nom</label>
+                            <input type="text" id="reg-lastname" placeholder="Nom" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="reg-email" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone"><i class="fas fa-phone"></i> Téléphone</label>
+                        <input type="tel" id="reg-phone" placeholder="06 XX XX XX XX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password"><i class="fas fa-lock"></i> Mot de passe</label>
+                        <input type="password" id="reg-password" placeholder="Minimum 8 caractères" required minlength="8">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password-confirm"><i class="fas fa-lock"></i> Confirmer le mot de passe</label>
+                        <input type="password" id="reg-password-confirm" placeholder="Confirmez votre mot de passe" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="terms-accepted" required>
+                        <label for="terms-accepted">J'accepte les <a href="#" onclick="app.navigate('terms')">conditions d'utilisation</a></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Créer mon compte</button>
+                    <p class="auth-link">Déjà inscrit ? <a onclick="app.navigate('login')">Se connecter</a></p>
+                </form>
+            </div>
+        </div>
+
+            <!-- Main screen (dashboard) -->
+            <div id="screen-dashboard" class="screen">
+                <!-- Top navigation bar -->
+                <nav class="top-nav">
+                    <div class="nav-left">
+                        <button class="menu-btn" onclick="app.toggleSidebar()">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <h2>Tableau de bord</h2>
+                    </div>
+                    <div class="nav-right">
+                        <button class="icon-btn notification-btn" onclick="app.navigate('notifications')">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge" id="notif-badge">0</span>
+                        </button>
+                        <button class="icon-btn" onclick="app.navigate('settings')">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Emergency status bar -->
+                <div class="emergency-status-bar" id="emergency-status">
+                    <div class="status-indicator safe">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Statut : Sûr</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Main SOS button -->
+                    <div class="sos-section">
+                        <div class="sos-button-container">
+                            <button class="sos-button" id="sos-btn"
+                                    onmousedown="app.startSOSCountdown()"
+                                    onmouseup="app.cancelSOSCountdown()"
+                                    onmouseleave="app.cancelSOSCountdown()"
+                                    ontouchstart="app.startSOSCountdown(event)"
+                                    ontouchend="app.cancelSOSCountdown(event)">
+                                <div class="sos-ring" id="sos-ring-1"></div>
+                                <div class="sos-ring" id="sos-ring-2"></div>
+                                <div class="sos-inner">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span class="sos-label">SOS</span>
+                                </div>
+                            </button>
+                            <div class="sos-timer" id="sos-timer" style="display:none;">
+                                <span id="sos-countdown">5</span>s
+                            </div>
+                            <p class="sos-instruction">Maintenir pour une urgence immédiate</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick actions -->
+                    <div class="quick-actions">
+                        <h3>Actions rapides</h3>
+                        <div class="action-grid">
+                            <button class="action-card" onclick="app.navigate('report')">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Signaler un incident</span>
+                            </button>
+                            <button class="action-card" onclick="app.requestHelp()">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>Demander de l'aide</span>
+                            </button>
+                            <button class="action-card" onclick="app.triggerSafeCheck()">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>Vérification sécurité</span>
+                            </button>
+                            <button class="action-card" onclick="app.navigate('map')">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <span>Zone dangereuse</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="stats-section">
+                        <h3>Vos alertes</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number" id="stat-total">0</div>
+                                <div class="stat-label">Total des alertes</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number stat-active" id="stat-active">0</div>
+                                <div class="stat-label">En cours</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number stat-resolved" id="stat-resolved">0</div>
+                                <div class="stat-label">Résolues</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number stat-false" id="stat-false">0</div>
+                                <div class="stat-label">Fausses alertes</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent incidents -->
+                    <div class="recent-incidents">
+                        <div class="section-header">
+                            <h3>Incidents récents</h3>
+                            <button class="btn-link" onclick="app.navigate('history')">Voir tout</button>
+                        </div>
+                        <div id="recent-incidents-list" class="incidents-list">
+                            <div class="empty-state">
+                                <i class="fas fa-check-circle"></i>
+                                <p>Aucun incident récent</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+        <!-- Report screen -->
+        <div id="screen-report" class="screen">
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <button class="btn-back" onclick="app.navigate('dashboard')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Nouveau signalement</h2>
+                </div>
+            </nav>
+            <div class="report-content">
+                <div class="location-section">
+                    <div class="location-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Localisation</h4>
+                            <p id="location-text">Détection en cours...</p>
+                            <p class="location-coords" id="location-coords"></p>
+                        </div>
+                        <button class="btn btn-sm btn-secondary" onclick="app.refreshLocation()">
+                            <i class="fas fa-sync-alt"></i> Actualiser
+                        </button>
+                    </div>
+                    <div id="location-map" class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Carte de localisation</p>
+                        <canvas id="map-canvas" width="350" height="200"></canvas>
+                    </div>
+                </div>
+
+                <form class="report-form" id="report-form" onsubmit="return app.submitReport(event)">
+                    <div class="form-group">
+                        <label for="incident-type"><i class="fas fa-tag"></i> Type d'incident</label>
+                        <select id="incident-type" required>
+                            <option value="">Sélectionner un type</option>
+                            <option value="accident">Accident</option>
+                            <option value="aggression">Agression / Violence</option>
+                            <option value="medical">Urgence médicale</option>
+                            <option value="fire">Incendie</option>
+                            <option value="intrusion">Intrusion</option>
+                            <option value="theft">Vol / Cambriolage</option>
+                            <option value="harassment">Harcèlement</option>
+                            <option value="hazard">Danger matériel</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incident-severity"><i class="fas fa-exclamation-circle"></i> Gravité</label>
+                        <div class="severity-selector">
+                            <button type="button" class="severity-btn low" data-level="1" onclick="app.setSeverity(1)">
+                                <i class="fas fa-smile"></i> Faible
+                            </button>
+                            <button type="button" class="severity-btn medium" data-level="2" onclick="app.setSeverity(2)">
+                                <i class="fas fa-meh"></i> Moyen
+                            </button>
+                            <button type="button" class="severity-btn high" data-level="3" onclick="app.setSeverity(3)">
+                                <i class="fas fa-frown"></i> Élevé
+                            </button>
+                            <button type="button" class="severity-btn critical" data-level="4" onclick="app.setSeverity(4)">
+                                <i class="fas fa-skull"></i> Critique
+                            </button>
+                        </div>
+                        <input type="hidden" id="incident-severity" value="" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incident-description"><i class="fas fa-comment-alt"></i> Description</label>
+                        <textarea id="incident-description" rows="4" placeholder="Décrivez l'incident en détail..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incident-media"><i class="fas fa-camera"></i> Photos / Evidence (Preuve d'urgence)</label>
+                        <div class="media-upload-container">
+                            <div class="media-upload-zone" id="media-upload" onclick="app.triggerMediaUpload()">
+                                <i class="fas fa-plus-circle"></i>
+                                <p>Ajouter des photos ou vidéos</p>
+                                <input type="file" id="incident-media-input" accept="image/*,video/*" multiple style="display:none" onchange="app.handleMediaUpload(this)">
+                            </div>
+                            <button class="btn btn-secondary btn-block" id="take-photo-btn" onclick="app.takePhoto()">
+                                <i class="fas fa-camera"></i> Prendre une photo (Preuve)
+                            </button>
+                        </div>
+                        <div class="media-preview" id="media-preview"></div>
+                        <small class="text-muted">Les photos permettent de vérifier l'urgence de votre signalement</small>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="anonymous-report" checked>
+                        <label for="anonymous-report">Envoyer anonymement</label>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="alert-nearby" checked>
+                        <label for="alert-nearby">Alerter les personnes proches</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="submit-report-btn">
+                        <i class="fas fa-paper-plane"></i> Envoyer le signalement
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- History screen -->
+        <div id="screen-history" class="screen">
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <button class="btn-back" onclick="app.navigate('dashboard')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Historique des incidents</h2>
+                </div>
+                <div class="nav-right">
+                    <select class="filter-select" id="history-filter" onchange="app.filterHistory()">
+                        <option value="all">Tous</option>
+                        <option value="pending">En cours</option>
+                        <option value="resolved">Résolus</option>
+                        <option value="false-alert">Fausses alertes</option>
+                    </select>
+                </div>
+            </nav>
+            <div class="history-content">
+                <div class="stats-summary">
+                    <div class="stat-item">
+                        <span class="stat-value" id="history-total">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="history-month">0</span>
+                        <span class="stat-label">Ce mois-ci</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="history-rate">0%</span>
+                        <span class="stat-label">Taux de résolution</span>
+                    </div>
+                </div>
+                <div id="history-list" class="incidents-list">
+                    <!-- Incident list -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications screen -->
+        <div id="screen-notifications" class="screen">
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <button class="btn-back" onclick="app.navigate('dashboard')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Notifications</h2>
+                </div>
+            </nav>
+            <div class="notifications-content">
+                <div id="notifications-list">
+                    <div class="empty-state">
+                        <i class="fas fa-bell-slash"></i>
+                        <p>Aucune notification</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings screen -->
+        <div id="screen-settings" class="screen">
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <button class="btn-back" onclick="app.navigate('dashboard')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Paramètres</h2>
+                </div>
+            </nav>
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3>Profil</h3>
+                    <div class="settings-item" onclick="app.navigate('edit-profile')">
+                        <i class="fas fa-user"></i>
+                        <span>Mon profil</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="settings-item" onclick="app.navigate('contacts')">
+                        <i class="fas fa-address-book"></i>
+                        <span>Contacts d'urgence</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Alertes</h3>
+                    <div class="settings-item">
+                        <div>
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications push</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifications-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <i class="fas fa-volume-up"></i>
+                            <span>Son d'alerte</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <i class="fas fa-vibration"></i>
+                            <span>Vibration</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="vibration-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Sécurité</h3>
+                    <div class="settings-item">
+                        <div>
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Détection automatique de danger</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="auto-detect-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <i class="fas fa-user-shield"></i>
+                            <span>Confirmer avant l'envoi</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="confirm-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Localisation</h3>
+                    <div class="settings-item">
+                        <div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Partager ma localisation</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="location-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section danger-zone">
+                    <h3>Zone de danger</h3>
+                    <button class="btn btn-danger btn-full" onclick="app.confirmReset()">
+                        <i class="fas fa-trash"></i> Supprimer toutes les données
+                    </button>
+                    <button class="btn btn-secondary btn-full" onclick="app.exportData()">
+                        <i class="fas fa-download"></i> Exporter les données
+                    </button>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-item" onclick="app.navigate('terms')">
+                        <span class="terms-link">Conditions d'utilisation</span>
+                    </div>
+                    <div class="settings-item" onclick="app.navigate('about')">
+                        <span class="terms-link">À propos</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-danger btn-full" onclick="app.logout()" style="margin-top: 20px;">
+                    <i class="fas fa-sign-out-alt"></i> Se déconnecter
+                </button>
+            </div>
+        </div>
+
+        <!-- Forgot password screen -->
+        <div id="screen-forgot-password" class="screen">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <button class="btn-back" onclick="app.navigate('login')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="logo-small"><i class="fas fa-shield-alt"></i></div>
+                    <h2>Mot de passe oublié</h2>
+                    <p>Réinitialisez votre mot de passe</p>
+                </div>
+                <form class="auth-form" onsubmit="return app.handleForgotPassword(event)">
+                    <div class="form-group">
+                        <label for="forgot-email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="forgot-email" placeholder="votre@email.com" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Envoyer le lien de réinitialisation</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- About screen -->
+        <div id="screen-about" class="screen">
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <button class="btn-back" onclick="app.navigate('settings')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>À propos</h2>
+                </div>
+            </nav>
+            <div class="about-content">
+                <div class="about-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2>SafeAlert</h2>
+                <p class="version">Version 1.0.0</p>
+                <p>SafeAlert est une application conçue pour signaler, gérer et traiter les incidents de sécurité dans les entreprises et la société.</p>
+                <div class="about-info">
+                    <p><strong>Développeur :</strong> Équipe SafeAlert</p>
+                    <p><strong>Licence :</strong> SafeAlert Propriétaire</p>
+                    <p><strong>Contact :</strong> support@safealert.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar panel -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeAlert</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a class="sidebar-link active" data-screen="dashboard" onclick="app.navigate('dashboard'); app.closeSidebar();">
+                    <i class="fas fa-home"></i>
+                    <span>Tableau de bord</span>
+                </a>
+                <a class="sidebar-link" data-screen="report" onclick="app.navigate('report'); app.closeSidebar();">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Signaler</span>
+                </a>
+                <a class="sidebar-link" data-screen="history" onclick="app.navigate('history'); app.closeSidebar();">
+                    <i class="fas fa-history"></i>
+                    <span>Historique</span>
+                </a>
+                <a class="sidebar-link" data-screen="map" onclick="app.navigate('map'); app.closeSidebar();">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Zone dangereuse</span>
+                </a>
+                <a class="sidebar-link" data-screen="contacts" onclick="app.navigate('contacts'); app.closeSidebar();">
+                    <i class="fas fa-address-book"></i>
+                    <span>Contacts</span>
+                </a>
+                <div class="sidebar-divider"></div>
+                <a class="sidebar-link" data-screen="settings" onclick="app.navigate('settings'); app.closeSidebar();">
+                    <i class="fas fa-cog"></i>
+                    <span>Paramètres</span>
+                </a>
+                <a class="sidebar-link" onclick="app.logout(); app.closeSidebar();">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Se déconnecter</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Overlay pour la sidebar -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="app.closeSidebar()"></div>
+
+        <!-- SOS confirmation modal -->
+        <div class="modal" id="sos-modal">
+            <div class="modal-content sos-modal">
+                <div class="sos-modal-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h2>Alerte SOS</h2>
+                <p>Vous êtes sur le point d'envoyer une alerte SOS d'urgence à tous vos contacts d'urgence et aux services de secours.</p>
+                <div class="sos-modal-info">
+                    <p><strong>Localisation :</strong> <span id="sos-modal-location">Détection en cours...</span></p>
+                    <p><strong>Type :</strong> Urgence immédiate</p>
+                    <p><strong>Destinataires :</strong> Tous vos contacts d'urgence</p>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="app.closeModal('sos-modal')">Annuler</button>
+                    <button class="btn btn-danger" onclick="app.sendSOS()">
+                        <i class="fas fa-phone-alt"></i> Envoyer SOS
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert confirmation modal -->
+        <div class="modal" id="alert-confirm-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-check-circle"></i> Confirmation</h3>
+                    <button class="modal-close" onclick="app.closeModal('alert-confirm-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="alert-confirm-message">Êtes-vous sûr de vouloir envoyer ce signalement ?</p>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="app.closeModal('alert-confirm-modal')">Annuler</button>
+                    <button class="btn btn-primary" id="confirm-report-btn">Confirmer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay pour les modals -->
+        <div class="modal-overlay" id="modal-overlay" onclick="app.closeAllModals()"></div>
+
+        <!-- Toast container pour les notifications -->
+        <div id="toast-container"></div>
+    </div>
+
+    <script src="js/dataStore.js"></script>
+    <script src="js/geolocation.js"></script>
+    <script src="js/alertDetector.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/sosHandler.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+>>>>>>> 8449fc6b78cfd02db5845d188b895aa5ae3e8258
